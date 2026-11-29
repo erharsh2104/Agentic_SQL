@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+    --ink: #0D1218;
+    --panel: #131B24;
+    --panel-raised: #18222D;
+    --line: #263341;
+    --line-strong: #35475A;
+    --text: #C9D4DF;
+    --muted: #7F90A2;
+    --signal: #35C8E0;
+    --signal-dim: rgba(53, 200, 224, 0.14);
+    --warn: #E5A83B;
+    --font-display: 'Chakra Petch', 'Segoe UI', sans-serif;
+    --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
+}
+
+/* ---------- Base ---------- */
+html, body, [data-testid="stApp"] {
+    font-family: var(--font-body);
+}
+
+[data-testid="stApp"] {
+    background:
+        linear-gradient(var(--ink), var(--ink)) padding-box,
+        var(--ink);
+    background-image:
+        linear-gradient(rgba(53, 200, 224, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(53, 200, 224, 0.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-color: var(--ink);
+}
+
+[data-testid="stHeader"] { background: transparent; }
+footer, [data-testid="stDecoration"] { display: none; }
+
+.block-container {
+    max-width: 880px;
+    padding-top: 2.2rem;
+    padding-bottom: 6rem;
+}
+
+/* ---------- Header ---------- */
+.console-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 2rem;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+    color: #EAF1F7;
+    margin: 0;
+}
+.console-sub {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0.35rem 0 1.25rem 0;
+    max-width: 62ch;
+}
+
+/* Instrument-style readout: each cell is one fact about the live session */
+.readout {
+    display: flex;
+    flex-wrap: wrap;                /* cells stretch to fill the last row, so no empty slab */
+    gap: 1px;                       /* the gap shows the container background as dividers */
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1.6rem;
+}
+.readout-cell {
+    flex: 1 1 150px;
+    background: var(--panel);
+    padding: 0.7rem 0.95rem;
+    min-width: 0;
+}
+.readout-key {
+    color: var(--muted);
+    font-size: 0.74rem;
+    margin-bottom: 0.2rem;
+}
+.readout-val {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+    background: var(--warn);
+    vertical-align: middle;
+}
+.status-dot.online {
+    background: var(--signal);
+    box-shadow: 0 0 0 0 rgba(53, 200, 224, 0.55);
+    animation: pulse 2.4s ease-out 3;
+}
+@keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(53, 200, 224, 0.55); }
+    70%  { box-shadow: 0 0 0 9px rgba(53, 200, 224, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(53, 200, 224, 0); }
+}
+
+/* ---------- Sidebar ---------- */
+[data-testid="stSidebar"] {
+    background: var(--panel);
+    border-right: 1px solid var(--line);
+}
+.side-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.02rem;
+    color: #EAF1F7;
+    padding-bottom: 0.4rem;
+    margin: 0.4rem 0 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+}
+[data-testid="stSidebar"] label p {
+    font-size: 0.86rem;
+    color: var(--text);
+}
+
+/* ---------- Inputs and buttons ---------- */
+[data-testid="stTextInput"] input {
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    background: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: var(--text);
+}
+[data-testid="stTextInput"] input:focus {
+    border-color: var(--signal);
+    box-shadow: 0 0 0 1px var(--signal);
+}
+
+.stButton > button {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    background: transparent;
+    color: var(--signal);
+    border: 1px solid var(--signal);
+    border-radius: 3px;
+    transition: background 0.15s ease;
+}
+.stButton > button:hover {
+    background: var(--signal-dim);
+    border-color: var(--signal);
+    color: var(--signal);
+}
+
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+}
+
+/* ---------- Chat ---------- */
+[data-testid="stChatMessage"] {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--line-strong);
+    border-radius: 4px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 0.7rem;
+}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) {
+    border-left-color: var(--signal);
+    background: linear-gradient(90deg, var(--signal-dim), transparent 38%), var(--panel);
+}
+[data-testid="stChatMessage"] p {
+    line-height: 1.6;
+    font-size: 0.97rem;
+}
+[data-testid="stChatMessage"] code,
+[data-testid="stCode"] code,
+pre {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+}
+[data-testid="stCode"] pre, pre {
+    background: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+}
+
+[data-testid="stChatMessageAvatarAssistant"] {
+    background: var(--signal-dim);
+    color: var(--signal);
+}
+[data-testid="stChatMessageAvatarUser"] {
+    background: var(--panel-raised);
+    color: var(--text);
+}
+
+/* Agent trace (thoughts, tool calls, SQL) */
+[data-testid="stExpander"] {
+    background: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+}
+[data-testid="stExpander"] summary { font-family: var(--font-mono); font-size: 0.82rem; }
+
+[data-testid="stChatInput"] {
+    background: var(--panel);
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+}
+[data-testid="stChatInput"]:focus-within {
+    border-color: var(--signal);
+    box-shadow: 0 0 0 1px var(--signal);
+}
+[data-testid="stChatInput"] textarea { font-family: var(--font-mono); font-size: 0.9rem; }
+
+/* ---------- Alerts ---------- */
+[data-testid="stAlert"] {
+    border-radius: 3px;
+    border: 1px solid var(--line-strong);
+    background: var(--panel);
+}
+
+@media (max-width: 640px) {
+    .console-title { font-size: 1.55rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .status-dot.online { animation: none; }
+    .stButton > button { transition: none; }
+}
